@@ -1,0 +1,15 @@
+# Licensed (non-public-domain) translations live in the private
+# Public-Bytes/bible-tiles-texts repo. Never commit them here.
+Bible-Tiles/Bibles/Licensed/
+
+# macOS / Xcode
+.DS_Store
+xcuserdata/
+DerivedData/
+build/
+*.xcarchive
+
+# Local tool output
+.codegraph/
+graphify-out/
+.claude/

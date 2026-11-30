@@ -1,0 +1,688 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		63392C7B2E99E5D0003C196B /* PaymentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63392C7A2E99E5D0003C196B /* PaymentHandler.swift */; };
+		634C27832DAE03F70005B2F6 /* SafariServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634C27822DAE03F70005B2F6 /* SafariServices.swift */; };
+		634C27852DAE37AF0005B2F6 /* OpenDyslexic-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 634C27842DAE37AF0005B2F6 /* OpenDyslexic-Regular.otf */; };
+		63D4510C2DA9FAB6002A64C6 /* BibleMetadataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450EA2DA9FAB6002A64C6 /* BibleMetadataManager.swift */; };
+		63D4510D2DA9FAB6002A64C6 /* BibleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450EB2DA9FAB6002A64C6 /* BibleModels.swift */; };
+		63D4510E2DA9FAB6002A64C6 /* GlobalDefinitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450FA2DA9FAB6002A64C6 /* GlobalDefinitions.swift */; };
+		63D4510F2DA9FAB6002A64C6 /* DirectFileUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F82DA9FAB6002A64C6 /* DirectFileUtil.swift */; };
+		63D451102DA9FAB6002A64C6 /* BibleSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450EE2DA9FAB6002A64C6 /* BibleSearchView.swift */; };
+		63D451112DA9FAB6002A64C6 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D451092DA9FAB6002A64C6 /* Persistence.swift */; };
+		63D451122DA9FAB6002A64C6 /* BibleDisplayComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E62DA9FAB6002A64C6 /* BibleDisplayComponents.swift */; };
+		63D451132DA9FAB6002A64C6 /* BibleLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E82DA9FAB6002A64C6 /* BibleLoader.swift */; };
+		63D451142DA9FAB6002A64C6 /* BibleDrawingCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E72DA9FAB6002A64C6 /* BibleDrawingCoordinator.swift */; };
+		63D451152DA9FAB6002A64C6 /* BibleTextConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450EF2DA9FAB6002A64C6 /* BibleTextConfigurationView.swift */; };
+		63D451162DA9FAB6002A64C6 /* ChapterNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F42DA9FAB6002A64C6 /* ChapterNotesView.swift */; };
+		63D451172DA9FAB6002A64C6 /* BibleChapterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E52DA9FAB6002A64C6 /* BibleChapterView.swift */; };
+		63D451182DA9FAB6002A64C6 /* BibleCanvasViewController_Notes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E42DA9FAB6002A64C6 /* BibleCanvasViewController_Notes.swift */; };
+		63D451192DA9FAB6002A64C6 /* BibleCanvasViewController_Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E32DA9FAB6002A64C6 /* BibleCanvasViewController_Main.swift */; };
+		63D4511A2DA9FAB6002A64C6 /* TextConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450FF2DA9FAB6002A64C6 /* TextConfiguration.swift */; };
+		63D4511B2DA9FAB6002A64C6 /* BibleBookSelectionViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E22DA9FAB6002A64C6 /* BibleBookSelectionViews.swift */; };
+		63D4511C2DA9FAB6002A64C6 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D451002DA9FAB6002A64C6 /* WelcomeView.swift */; };
+		63D4511D2DA9FAB6002A64C6 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450FC2DA9FAB6002A64C6 /* LibraryView.swift */; };
+		63D4511E2DA9FAB6002A64C6 /* CoreDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F62DA9FAB6002A64C6 /* CoreDrawing.swift */; };
+		63D4511F2DA9FAB6002A64C6 /* BibleBookmarkViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E12DA9FAB6002A64C6 /* BibleBookmarkViews.swift */; };
+		63D451202DA9FAB6002A64C6 /* BibleBackupManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E02DA9FAB6002A64C6 /* BibleBackupManager.swift */; };
+		63D451212DA9FAB6002A64C6 /* EditNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F92DA9FAB6002A64C6 /* EditNoteView.swift */; };
+		63D451222DA9FAB6002A64C6 /* BookmarkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F22DA9FAB6002A64C6 /* BookmarkManager.swift */; };
+		63D451232DA9FAB6002A64C6 /* BibleNoteManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450EC2DA9FAB6002A64C6 /* BibleNoteManager.swift */; };
+		63D451242DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 63D451052DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodeld */; };
+		63D451252DA9FAB6002A64C6 /* ZefaniaXMLParserDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D451012DA9FAB6002A64C6 /* ZefaniaXMLParserDelegate.swift */; };
+		63D451262DA9FAB6002A64C6 /* BibleManagementViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450E92DA9FAB6002A64C6 /* BibleManagementViews.swift */; };
+		63D451272DA9FAB6002A64C6 /* BibleUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F12DA9FAB6002A64C6 /* BibleUtilities.swift */; };
+		63D451282DA9FAB6002A64C6 /* DebugUtility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F72DA9FAB6002A64C6 /* DebugUtility.swift */; };
+		63D451292DA9FAB6002A64C6 /* BibleReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450ED2DA9FAB6002A64C6 /* BibleReaderView.swift */; };
+		63D4512A2DA9FAB6002A64C6 /* InteractableTileView.swift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450FB2DA9FAB6002A64C6 /* InteractableTileView.swift.swift */; };
+		63D4512B2DA9FAB6002A64C6 /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F52DA9FAB6002A64C6 /* ColorExtensions.swift */; };
+		63D4512C2DA9FAB6002A64C6 /* RedLetterVerses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450FE2DA9FAB6002A64C6 /* RedLetterVerses.swift */; };
+		63D4512D2DA9FAB6002A64C6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D451072DA9FAB6002A64C6 /* ContentView.swift */; };
+		63D4512E2DA9FAB6002A64C6 /* BibleUIComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F02DA9FAB6002A64C6 /* BibleUIComponents.swift */; };
+		63D4512F2DA9FAB6002A64C6 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450FD2DA9FAB6002A64C6 /* LoadingView.swift */; };
+		63D451302DA9FAB6002A64C6 /* Bible_TilesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D451062DA9FAB6002A64C6 /* Bible_TilesApp.swift */; };
+		63D451312DA9FAB6002A64C6 /* Canvas_BibleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450F32DA9FAB6002A64C6 /* Canvas_BibleApp.swift */; };
+		63D451322DA9FAB6002A64C6 /* AppMeasurements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D450DF2DA9FAB6002A64C6 /* AppMeasurements.swift */; };
+		63D451342DA9FAB6002A64C6 /* 66-1898 Young's Literal Translation-YLT-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450B42DA9FAB6002A64C6 /* 66-1898 Young's Literal Translation-YLT-ENG.xml */; };
+		63D451352DA9FAB6002A64C6 /* 66-New Heart English Bible Jesus Messiah-NHEBJM-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C82DA9FAB6002A64C6 /* 66-New Heart English Bible Jesus Messiah-NHEBJM-ENG.xml */; };
+		63D451372DA9FAB6002A64C6 /* 66-King James Version PCE-KJVPCE-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C12DA9FAB6002A64C6 /* 66-King James Version PCE-KJVPCE-ENG.xml */; };
+		63D451382DA9FAB6002A64C6 /* 66-Rotherham Version-ROTH-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450D02DA9FAB6002A64C6 /* 66-Rotherham Version-ROTH-ENG.xml */; };
+		63D451392DA9FAB6002A64C6 /* 66-Sathyavedapusthakam Malayalam Bible 1910-Mal1910-mal.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450D22DA9FAB6002A64C6 /* 66-Sathyavedapusthakam Malayalam Bible 1910-Mal1910-mal.xml */; };
+		63D4513A2DA9FAB6002A64C6 /* 66-French Louis Segond-FREN-FRE.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450BE2DA9FAB6002A64C6 /* 66-French Louis Segond-FREN-FRE.xml */; };
+		63D4513D2DA9FAB6002A64C6 /* 66-Darby Bible-DARBY-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450BC2DA9FAB6002A64C6 /* 66-Darby Bible-DARBY-ENG.xml */; };
+		63D4513E2DA9FAB6002A64C6 /* 66-Biblia Sacra Vulgata-Vulgate-LAT.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450BB2DA9FAB6002A64C6 /* 66-Biblia Sacra Vulgata-Vulgate-LAT.xml */; };
+		63D4513F2DA9FAB6002A64C6 /* 66-New Heart English Bible ME-NHEBME-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C92DA9FAB6002A64C6 /* 66-New Heart English Bible ME-NHEBME-ENG.xml */; };
+		63D451412DA9FAB6002A64C6 /* 66-Russian Version-RUSSUB-RUS.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450D12DA9FAB6002A64C6 /* 66-Russian Version-RUSSUB-RUS.xml */; };
+		63D451432DA9FAB6002A64C6 /* 66-New Heart English Bible -NHEBJE-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C72DA9FAB6002A64C6 /* 66-New Heart English Bible -NHEBJE-ENG.xml */; };
+		63D451442DA9FAB6002A64C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63D451032DA9FAB6002A64C6 /* Assets.xcassets */; };
+		63D451452DA9FAB6002A64C6 /* 66-American King James Version-AKJV-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450B72DA9FAB6002A64C6 /* 66-American King James Version-AKJV-ENG.xml */; };
+		63D451462DA9FAB6002A64C6 /* 66-Updated King James Version-UKJV-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450D82DA9FAB6002A64C6 /* 66-Updated King James Version-UKJV-ENG.xml */; };
+		63D451482DA9FAB6002A64C6 /* 66-King James Version-KJV-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C22DA9FAB6002A64C6 /* 66-King James Version-KJV-ENG.xml */; };
+		63D451492DA9FAB6002A64C6 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63D450DD2DA9FAB6002A64C6 /* Preview Assets.xcassets */; };
+		63D4514A2DA9FAB6002A64C6 /* 66-New Heart English Bible Special Edition Jehovah-NHEBJE-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450CA2DA9FAB6002A64C6 /* 66-New Heart English Bible Special Edition Jehovah-NHEBJE-ENG.xml */; };
+		63D4514B2DA9FAB6002A64C6 /* 66-Polish Biblia Gdanska 1881-PolGdanska-pol.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450CC2DA9FAB6002A64C6 /* 66-Polish Biblia Gdanska 1881-PolGdanska-pol.xml */; };
+		63D4514E2DA9FAB6002A64C6 /* 66-World English Bible-WEB-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450DB2DA9FAB6002A64C6 /* 66-World English Bible-WEB-ENG.xml */; };
+		63D451502DA9FAB6002A64C6 /* 66-German Textbibel-deutkw1906eb-GER.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450BF2DA9FAB6002A64C6 /* 66-German Textbibel-deutkw1906eb-GER.xml */; };
+		63D451522DA9FAB6002A64C6 /* 66-Luther 1545-LUTH1545-GER.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C42DA9FAB6002A64C6 /* 66-Luther 1545-LUTH1545-GER.xml */; };
+		63D451542DA9FAB6002A64C6 /* 66-American Standard Version-ASV-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450B82DA9FAB6002A64C6 /* 66-American Standard Version-ASV-ENG.xml */; };
+		63D451552DA9FAB6002A64C6 /* 66-World English Bible Messianic Edition-WEBME-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450DA2DA9FAB6002A64C6 /* 66-World English Bible Messianic Edition-WEBME-ENG.xml */; };
+		63D451562DA9FAB6002A64C6 /* 66-Luther 1912-LUTH1912-GER.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450C52DA9FAB6002A64C6 /* 66-Luther 1912-LUTH1912-GER.xml */; };
+		63D451572DA9FAB6002A64C6 /* 66-Bible in Basic English-BBE-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450B92DA9FAB6002A64C6 /* 66-Bible in Basic English-BBE-ENG.xml */; };
+		63D451582DA9FAB6002A64C6 /* 66-Webster-WBS-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450D92DA9FAB6002A64C6 /* 66-Webster-WBS-ENG.xml */; };
+		63D4515A2DA9FAB6002A64C6 /* 66-A Conservative Version-ACV-ENG.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450B52DA9FAB6002A64C6 /* 66-A Conservative Version-ACV-ENG.xml */; };
+		63D4515B2DA9FAB6002A64C6 /* 66-Bible Kralická-CZBKR-CZE.xml in Resources */ = {isa = PBXBuildFile; fileRef = 63D450BA2DA9FAB6002A64C6 /* 66-Bible Kralická-CZBKR-CZE.xml */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		63392C7A2E99E5D0003C196B /* PaymentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentHandler.swift; sourceTree = "<group>"; };
+		633B259D2DC14D3C0079896F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		634C27822DAE03F70005B2F6 /* SafariServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariServices.swift; sourceTree = "<group>"; };
+		634C27842DAE37AF0005B2F6 /* OpenDyslexic-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "OpenDyslexic-Regular.otf"; sourceTree = "<group>"; };
+		63C1B4E42DA85D9900E20AF5 /* Bible-Tiles.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bible-Tiles.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		63D450B42DA9FAB6002A64C6 /* 66-1898 Young's Literal Translation-YLT-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-1898 Young's Literal Translation-YLT-ENG.xml"; sourceTree = "<group>"; };
+		63D450B52DA9FAB6002A64C6 /* 66-A Conservative Version-ACV-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-A Conservative Version-ACV-ENG.xml"; sourceTree = "<group>"; };
+		63D450B72DA9FAB6002A64C6 /* 66-American King James Version-AKJV-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-American King James Version-AKJV-ENG.xml"; sourceTree = "<group>"; };
+		63D450B82DA9FAB6002A64C6 /* 66-American Standard Version-ASV-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-American Standard Version-ASV-ENG.xml"; sourceTree = "<group>"; };
+		63D450B92DA9FAB6002A64C6 /* 66-Bible in Basic English-BBE-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Bible in Basic English-BBE-ENG.xml"; sourceTree = "<group>"; };
+		63D450BA2DA9FAB6002A64C6 /* 66-Bible Kralická-CZBKR-CZE.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Bible Kralická-CZBKR-CZE.xml"; sourceTree = "<group>"; };
+		63D450BB2DA9FAB6002A64C6 /* 66-Biblia Sacra Vulgata-Vulgate-LAT.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Biblia Sacra Vulgata-Vulgate-LAT.xml"; sourceTree = "<group>"; };
+		63D450BC2DA9FAB6002A64C6 /* 66-Darby Bible-DARBY-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Darby Bible-DARBY-ENG.xml"; sourceTree = "<group>"; };
+		63D450BE2DA9FAB6002A64C6 /* 66-French Louis Segond-FREN-FRE.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-French Louis Segond-FREN-FRE.xml"; sourceTree = "<group>"; };
+		63D450BF2DA9FAB6002A64C6 /* 66-German Textbibel-deutkw1906eb-GER.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-German Textbibel-deutkw1906eb-GER.xml"; sourceTree = "<group>"; };
+		63D450C12DA9FAB6002A64C6 /* 66-King James Version PCE-KJVPCE-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-King James Version PCE-KJVPCE-ENG.xml"; sourceTree = "<group>"; };
+		63D450C22DA9FAB6002A64C6 /* 66-King James Version-KJV-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-King James Version-KJV-ENG.xml"; sourceTree = "<group>"; };
+		63D450C42DA9FAB6002A64C6 /* 66-Luther 1545-LUTH1545-GER.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Luther 1545-LUTH1545-GER.xml"; sourceTree = "<group>"; };
+		63D450C52DA9FAB6002A64C6 /* 66-Luther 1912-LUTH1912-GER.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Luther 1912-LUTH1912-GER.xml"; sourceTree = "<group>"; };
+		63D450C72DA9FAB6002A64C6 /* 66-New Heart English Bible -NHEBJE-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-New Heart English Bible -NHEBJE-ENG.xml"; sourceTree = "<group>"; };
+		63D450C82DA9FAB6002A64C6 /* 66-New Heart English Bible Jesus Messiah-NHEBJM-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-New Heart English Bible Jesus Messiah-NHEBJM-ENG.xml"; sourceTree = "<group>"; };
+		63D450C92DA9FAB6002A64C6 /* 66-New Heart English Bible ME-NHEBME-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-New Heart English Bible ME-NHEBME-ENG.xml"; sourceTree = "<group>"; };
+		63D450CA2DA9FAB6002A64C6 /* 66-New Heart English Bible Special Edition Jehovah-NHEBJE-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-New Heart English Bible Special Edition Jehovah-NHEBJE-ENG.xml"; sourceTree = "<group>"; };
+		63D450CC2DA9FAB6002A64C6 /* 66-Polish Biblia Gdanska 1881-PolGdanska-pol.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Polish Biblia Gdanska 1881-PolGdanska-pol.xml"; sourceTree = "<group>"; };
+		63D450D02DA9FAB6002A64C6 /* 66-Rotherham Version-ROTH-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Rotherham Version-ROTH-ENG.xml"; sourceTree = "<group>"; };
+		63D450D12DA9FAB6002A64C6 /* 66-Russian Version-RUSSUB-RUS.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Russian Version-RUSSUB-RUS.xml"; sourceTree = "<group>"; };
+		63D450D22DA9FAB6002A64C6 /* 66-Sathyavedapusthakam Malayalam Bible 1910-Mal1910-mal.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Sathyavedapusthakam Malayalam Bible 1910-Mal1910-mal.xml"; sourceTree = "<group>"; };
+		63D450D82DA9FAB6002A64C6 /* 66-Updated King James Version-UKJV-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Updated King James Version-UKJV-ENG.xml"; sourceTree = "<group>"; };
+		63D450D92DA9FAB6002A64C6 /* 66-Webster-WBS-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-Webster-WBS-ENG.xml"; sourceTree = "<group>"; };
+		63D450DA2DA9FAB6002A64C6 /* 66-World English Bible Messianic Edition-WEBME-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-World English Bible Messianic Edition-WEBME-ENG.xml"; sourceTree = "<group>"; };
+		63D450DB2DA9FAB6002A64C6 /* 66-World English Bible-WEB-ENG.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "66-World English Bible-WEB-ENG.xml"; sourceTree = "<group>"; };
+		63D450DD2DA9FAB6002A64C6 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		63D450DF2DA9FAB6002A64C6 /* AppMeasurements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMeasurements.swift; sourceTree = "<group>"; };
+		63D450E02DA9FAB6002A64C6 /* BibleBackupManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleBackupManager.swift; sourceTree = "<group>"; };
+		63D450E12DA9FAB6002A64C6 /* BibleBookmarkViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleBookmarkViews.swift; sourceTree = "<group>"; };
+		63D450E22DA9FAB6002A64C6 /* BibleBookSelectionViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleBookSelectionViews.swift; sourceTree = "<group>"; };
+		63D450E32DA9FAB6002A64C6 /* BibleCanvasViewController_Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleCanvasViewController_Main.swift; sourceTree = "<group>"; };
+		63D450E42DA9FAB6002A64C6 /* BibleCanvasViewController_Notes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleCanvasViewController_Notes.swift; sourceTree = "<group>"; };
+		63D450E52DA9FAB6002A64C6 /* BibleChapterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleChapterView.swift; sourceTree = "<group>"; };
+		63D450E62DA9FAB6002A64C6 /* BibleDisplayComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleDisplayComponents.swift; sourceTree = "<group>"; };
+		63D450E72DA9FAB6002A64C6 /* BibleDrawingCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleDrawingCoordinator.swift; sourceTree = "<group>"; };
+		63D450E82DA9FAB6002A64C6 /* BibleLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleLoader.swift; sourceTree = "<group>"; };
+		63D450E92DA9FAB6002A64C6 /* BibleManagementViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleManagementViews.swift; sourceTree = "<group>"; };
+		63D450EA2DA9FAB6002A64C6 /* BibleMetadataManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleMetadataManager.swift; sourceTree = "<group>"; };
+		63D450EB2DA9FAB6002A64C6 /* BibleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleModels.swift; sourceTree = "<group>"; };
+		63D450EC2DA9FAB6002A64C6 /* BibleNoteManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleNoteManager.swift; sourceTree = "<group>"; };
+		63D450ED2DA9FAB6002A64C6 /* BibleReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleReaderView.swift; sourceTree = "<group>"; };
+		63D450EE2DA9FAB6002A64C6 /* BibleSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleSearchView.swift; sourceTree = "<group>"; };
+		63D450EF2DA9FAB6002A64C6 /* BibleTextConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleTextConfigurationView.swift; sourceTree = "<group>"; };
+		63D450F02DA9FAB6002A64C6 /* BibleUIComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleUIComponents.swift; sourceTree = "<group>"; };
+		63D450F12DA9FAB6002A64C6 /* BibleUtilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleUtilities.swift; sourceTree = "<group>"; };
+		63D450F22DA9FAB6002A64C6 /* BookmarkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarkManager.swift; sourceTree = "<group>"; };
+		63D450F32DA9FAB6002A64C6 /* Canvas_BibleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Canvas_BibleApp.swift; sourceTree = "<group>"; };
+		63D450F42DA9FAB6002A64C6 /* ChapterNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChapterNotesView.swift; sourceTree = "<group>"; };
+		63D450F52DA9FAB6002A64C6 /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
+		63D450F62DA9FAB6002A64C6 /* CoreDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDrawing.swift; sourceTree = "<group>"; };
+		63D450F72DA9FAB6002A64C6 /* DebugUtility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugUtility.swift; sourceTree = "<group>"; };
+		63D450F82DA9FAB6002A64C6 /* DirectFileUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectFileUtil.swift; sourceTree = "<group>"; };
+		63D450F92DA9FAB6002A64C6 /* EditNoteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditNoteView.swift; sourceTree = "<group>"; };
+		63D450FA2DA9FAB6002A64C6 /* GlobalDefinitions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalDefinitions.swift; sourceTree = "<group>"; };
+		63D450FB2DA9FAB6002A64C6 /* InteractableTileView.swift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractableTileView.swift.swift; sourceTree = "<group>"; };
+		63D450FC2DA9FAB6002A64C6 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		63D450FD2DA9FAB6002A64C6 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		63D450FE2DA9FAB6002A64C6 /* RedLetterVerses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedLetterVerses.swift; sourceTree = "<group>"; };
+		63D450FF2DA9FAB6002A64C6 /* TextConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextConfiguration.swift; sourceTree = "<group>"; };
+		63D451002DA9FAB6002A64C6 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		63D451012DA9FAB6002A64C6 /* ZefaniaXMLParserDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZefaniaXMLParserDelegate.swift; sourceTree = "<group>"; };
+		63D451032DA9FAB6002A64C6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		63D451042DA9FAB6002A64C6 /* Bible_Tiles.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Bible_Tiles.entitlements; sourceTree = "<group>"; };
+		63D451062DA9FAB6002A64C6 /* Bible_TilesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bible_TilesApp.swift; sourceTree = "<group>"; };
+		63D451072DA9FAB6002A64C6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		63D451082DA9FAB6002A64C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		63D451092DA9FAB6002A64C6 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		63D4510B2DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Bible_Tiles.xcdatamodel; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		63C1B4E12DA85D9900E20AF5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		63C1B4DB2DA85D9900E20AF5 = {
+			isa = PBXGroup;
+			children = (
+				63D4510A2DA9FAB6002A64C6 /* Bible-Tiles */,
+				63C1B4E52DA85D9900E20AF5 /* Products */,
+				633B259D2DC14D3C0079896F /* README.md */,
+			);
+			sourceTree = "<group>";
+		};
+		63C1B4E52DA85D9900E20AF5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				63C1B4E42DA85D9900E20AF5 /* Bible-Tiles.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		63D450DC2DA9FAB6002A64C6 /* Bibles */ = {
+			isa = PBXGroup;
+			children = (
+				63D450B42DA9FAB6002A64C6 /* 66-1898 Young's Literal Translation-YLT-ENG.xml */,
+				63D450B52DA9FAB6002A64C6 /* 66-A Conservative Version-ACV-ENG.xml */,
+				63D450B72DA9FAB6002A64C6 /* 66-American King James Version-AKJV-ENG.xml */,
+				63D450B82DA9FAB6002A64C6 /* 66-American Standard Version-ASV-ENG.xml */,
+				63D450B92DA9FAB6002A64C6 /* 66-Bible in Basic English-BBE-ENG.xml */,
+				63D450BA2DA9FAB6002A64C6 /* 66-Bible Kralická-CZBKR-CZE.xml */,
+				63D450BB2DA9FAB6002A64C6 /* 66-Biblia Sacra Vulgata-Vulgate-LAT.xml */,
+				63D450BC2DA9FAB6002A64C6 /* 66-Darby Bible-DARBY-ENG.xml */,
+				63D450BE2DA9FAB6002A64C6 /* 66-French Louis Segond-FREN-FRE.xml */,
+				63D450BF2DA9FAB6002A64C6 /* 66-German Textbibel-deutkw1906eb-GER.xml */,
+				63D450C12DA9FAB6002A64C6 /* 66-King James Version PCE-KJVPCE-ENG.xml */,
+				63D450C22DA9FAB6002A64C6 /* 66-King James Version-KJV-ENG.xml */,
+				63D450C42DA9FAB6002A64C6 /* 66-Luther 1545-LUTH1545-GER.xml */,
+				63D450C52DA9FAB6002A64C6 /* 66-Luther 1912-LUTH1912-GER.xml */,
+				63D450C72DA9FAB6002A64C6 /* 66-New Heart English Bible -NHEBJE-ENG.xml */,
+				63D450C82DA9FAB6002A64C6 /* 66-New Heart English Bible Jesus Messiah-NHEBJM-ENG.xml */,
+				63D450C92DA9FAB6002A64C6 /* 66-New Heart English Bible ME-NHEBME-ENG.xml */,
+				63D450CA2DA9FAB6002A64C6 /* 66-New Heart English Bible Special Edition Jehovah-NHEBJE-ENG.xml */,
+				63D450CC2DA9FAB6002A64C6 /* 66-Polish Biblia Gdanska 1881-PolGdanska-pol.xml */,
+				63D450D02DA9FAB6002A64C6 /* 66-Rotherham Version-ROTH-ENG.xml */,
+				63D450D12DA9FAB6002A64C6 /* 66-Russian Version-RUSSUB-RUS.xml */,
+				63D450D22DA9FAB6002A64C6 /* 66-Sathyavedapusthakam Malayalam Bible 1910-Mal1910-mal.xml */,
+				63D450D82DA9FAB6002A64C6 /* 66-Updated King James Version-UKJV-ENG.xml */,
+				63D450D92DA9FAB6002A64C6 /* 66-Webster-WBS-ENG.xml */,
+				63D450DA2DA9FAB6002A64C6 /* 66-World English Bible Messianic Edition-WEBME-ENG.xml */,
+				63D450DB2DA9FAB6002A64C6 /* 66-World English Bible-WEB-ENG.xml */,
+			);
+			path = Bibles;
+			sourceTree = "<group>";
+		};
+		63D450DE2DA9FAB6002A64C6 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				63D450DD2DA9FAB6002A64C6 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		63D451022DA9FAB6002A64C6 /* SwiftFiles */ = {
+			isa = PBXGroup;
+			children = (
+				63392C7A2E99E5D0003C196B /* PaymentHandler.swift */,
+				634C27822DAE03F70005B2F6 /* SafariServices.swift */,
+				63D450DF2DA9FAB6002A64C6 /* AppMeasurements.swift */,
+				63D450E02DA9FAB6002A64C6 /* BibleBackupManager.swift */,
+				63D450E12DA9FAB6002A64C6 /* BibleBookmarkViews.swift */,
+				63D450E22DA9FAB6002A64C6 /* BibleBookSelectionViews.swift */,
+				63D450E32DA9FAB6002A64C6 /* BibleCanvasViewController_Main.swift */,
+				63D450E42DA9FAB6002A64C6 /* BibleCanvasViewController_Notes.swift */,
+				63D450E52DA9FAB6002A64C6 /* BibleChapterView.swift */,
+				63D450E62DA9FAB6002A64C6 /* BibleDisplayComponents.swift */,
+				63D450E72DA9FAB6002A64C6 /* BibleDrawingCoordinator.swift */,
+				63D450E82DA9FAB6002A64C6 /* BibleLoader.swift */,
+				63D450E92DA9FAB6002A64C6 /* BibleManagementViews.swift */,
+				63D450EA2DA9FAB6002A64C6 /* BibleMetadataManager.swift */,
+				63D450EB2DA9FAB6002A64C6 /* BibleModels.swift */,
+				63D450EC2DA9FAB6002A64C6 /* BibleNoteManager.swift */,
+				63D450ED2DA9FAB6002A64C6 /* BibleReaderView.swift */,
+				63D450EE2DA9FAB6002A64C6 /* BibleSearchView.swift */,
+				63D450EF2DA9FAB6002A64C6 /* BibleTextConfigurationView.swift */,
+				63D450F02DA9FAB6002A64C6 /* BibleUIComponents.swift */,
+				63D450F12DA9FAB6002A64C6 /* BibleUtilities.swift */,
+				63D450F22DA9FAB6002A64C6 /* BookmarkManager.swift */,
+				63D450F32DA9FAB6002A64C6 /* Canvas_BibleApp.swift */,
+				63D450F42DA9FAB6002A64C6 /* ChapterNotesView.swift */,
+				63D450F52DA9FAB6002A64C6 /* ColorExtensions.swift */,
+				63D450F62DA9FAB6002A64C6 /* CoreDrawing.swift */,
+				63D450F72DA9FAB6002A64C6 /* DebugUtility.swift */,
+				63D450F82DA9FAB6002A64C6 /* DirectFileUtil.swift */,
+				63D450F92DA9FAB6002A64C6 /* EditNoteView.swift */,
+				63D450FA2DA9FAB6002A64C6 /* GlobalDefinitions.swift */,
+				63D450FB2DA9FAB6002A64C6 /* InteractableTileView.swift.swift */,
+				63D450FC2DA9FAB6002A64C6 /* LibraryView.swift */,
+				63D450FD2DA9FAB6002A64C6 /* LoadingView.swift */,
+				63D450FE2DA9FAB6002A64C6 /* RedLetterVerses.swift */,
+				63D450FF2DA9FAB6002A64C6 /* TextConfiguration.swift */,
+				63D451002DA9FAB6002A64C6 /* WelcomeView.swift */,
+				63D451012DA9FAB6002A64C6 /* ZefaniaXMLParserDelegate.swift */,
+			);
+			path = SwiftFiles;
+			sourceTree = "<group>";
+		};
+		63D4510A2DA9FAB6002A64C6 /* Bible-Tiles */ = {
+			isa = PBXGroup;
+			children = (
+				63D450DC2DA9FAB6002A64C6 /* Bibles */,
+				63D450DE2DA9FAB6002A64C6 /* Preview Content */,
+				63D451022DA9FAB6002A64C6 /* SwiftFiles */,
+				63D451032DA9FAB6002A64C6 /* Assets.xcassets */,
+				63D451042DA9FAB6002A64C6 /* Bible_Tiles.entitlements */,
+				63D451052DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodeld */,
+				63D451062DA9FAB6002A64C6 /* Bible_TilesApp.swift */,
+				63D451072DA9FAB6002A64C6 /* ContentView.swift */,
+				63D451082DA9FAB6002A64C6 /* Info.plist */,
+				634C27842DAE37AF0005B2F6 /* OpenDyslexic-Regular.otf */,
+				63D451092DA9FAB6002A64C6 /* Persistence.swift */,
+			);
+			path = "Bible-Tiles";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		63C1B4E32DA85D9900E20AF5 /* Bible-Tiles */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63C1B4F82DA85D9A00E20AF5 /* Build configuration list for PBXNativeTarget "Bible-Tiles" */;
+			buildPhases = (
+				63C1B4E02DA85D9900E20AF5 /* Sources */,
+				63C1B4E12DA85D9900E20AF5 /* Frameworks */,
+				63C1B4E22DA85D9900E20AF5 /* Resources */,
+				A1B7C0DE00000000000000A1 /* Bundle Licensed Translations */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Bible-Tiles";
+			packageProductDependencies = (
+			);
+			productName = "Bible-Tiles";
+			productReference = 63C1B4E42DA85D9900E20AF5 /* Bible-Tiles.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		63C1B4DC2DA85D9900E20AF5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					63C1B4E32DA85D9900E20AF5 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+				};
+			};
+			buildConfigurationList = 63C1B4DF2DA85D9900E20AF5 /* Build configuration list for PBXProject "Bible-Tiles" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 63C1B4DB2DA85D9900E20AF5;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 63C1B4E52DA85D9900E20AF5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				63C1B4E32DA85D9900E20AF5 /* Bible-Tiles */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		63C1B4E22DA85D9900E20AF5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63D451342DA9FAB6002A64C6 /* 66-1898 Young's Literal Translation-YLT-ENG.xml in Resources */,
+				63D451352DA9FAB6002A64C6 /* 66-New Heart English Bible Jesus Messiah-NHEBJM-ENG.xml in Resources */,
+				63D451372DA9FAB6002A64C6 /* 66-King James Version PCE-KJVPCE-ENG.xml in Resources */,
+				63D451382DA9FAB6002A64C6 /* 66-Rotherham Version-ROTH-ENG.xml in Resources */,
+				63D451392DA9FAB6002A64C6 /* 66-Sathyavedapusthakam Malayalam Bible 1910-Mal1910-mal.xml in Resources */,
+				63D4513A2DA9FAB6002A64C6 /* 66-French Louis Segond-FREN-FRE.xml in Resources */,
+				63D4513D2DA9FAB6002A64C6 /* 66-Darby Bible-DARBY-ENG.xml in Resources */,
+				63D4513E2DA9FAB6002A64C6 /* 66-Biblia Sacra Vulgata-Vulgate-LAT.xml in Resources */,
+				63D4513F2DA9FAB6002A64C6 /* 66-New Heart English Bible ME-NHEBME-ENG.xml in Resources */,
+				63D451412DA9FAB6002A64C6 /* 66-Russian Version-RUSSUB-RUS.xml in Resources */,
+				63D451432DA9FAB6002A64C6 /* 66-New Heart English Bible -NHEBJE-ENG.xml in Resources */,
+				63D451442DA9FAB6002A64C6 /* Assets.xcassets in Resources */,
+				63D451452DA9FAB6002A64C6 /* 66-American King James Version-AKJV-ENG.xml in Resources */,
+				63D451462DA9FAB6002A64C6 /* 66-Updated King James Version-UKJV-ENG.xml in Resources */,
+				634C27852DAE37AF0005B2F6 /* OpenDyslexic-Regular.otf in Resources */,
+				63D451482DA9FAB6002A64C6 /* 66-King James Version-KJV-ENG.xml in Resources */,
+				63D451492DA9FAB6002A64C6 /* Preview Assets.xcassets in Resources */,
+				63D4514A2DA9FAB6002A64C6 /* 66-New Heart English Bible Special Edition Jehovah-NHEBJE-ENG.xml in Resources */,
+				63D4514B2DA9FAB6002A64C6 /* 66-Polish Biblia Gdanska 1881-PolGdanska-pol.xml in Resources */,
+				63D4514E2DA9FAB6002A64C6 /* 66-World English Bible-WEB-ENG.xml in Resources */,
+				63D451502DA9FAB6002A64C6 /* 66-German Textbibel-deutkw1906eb-GER.xml in Resources */,
+				63D451522DA9FAB6002A64C6 /* 66-Luther 1545-LUTH1545-GER.xml in Resources */,
+				63D451542DA9FAB6002A64C6 /* 66-American Standard Version-ASV-ENG.xml in Resources */,
+				63D451552DA9FAB6002A64C6 /* 66-World English Bible Messianic Edition-WEBME-ENG.xml in Resources */,
+				63D451562DA9FAB6002A64C6 /* 66-Luther 1912-LUTH1912-GER.xml in Resources */,
+				63D451572DA9FAB6002A64C6 /* 66-Bible in Basic English-BBE-ENG.xml in Resources */,
+				63D451582DA9FAB6002A64C6 /* 66-Webster-WBS-ENG.xml in Resources */,
+				63D4515A2DA9FAB6002A64C6 /* 66-A Conservative Version-ACV-ENG.xml in Resources */,
+				63D4515B2DA9FAB6002A64C6 /* 66-Bible Kralická-CZBKR-CZE.xml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A1B7C0DE00000000000000A1 /* Bundle Licensed Translations */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle Licensed Translations";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Copies optional licensed translations (from the private bible-tiles-texts repo)\n# into the app bundle. Builds fine without them.\nSRC=\"${SRCROOT}/Bible-Tiles/Bibles/Licensed\"\nDEST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\nif [ -d \"$SRC\" ] && ls \"$SRC\"/*.xml >/dev/null 2>&1; then\n  cp \"$SRC\"/*.xml \"$DEST\"/\n  echo \"Bundled $(ls \"$SRC\"/*.xml | wc -l | tr -d ' ') licensed translation(s)\"\nelse\n  echo \"No licensed translations found; building with public-domain texts only\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		63C1B4E02DA85D9900E20AF5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63D4510C2DA9FAB6002A64C6 /* BibleMetadataManager.swift in Sources */,
+				63D4510D2DA9FAB6002A64C6 /* BibleModels.swift in Sources */,
+				63D4510E2DA9FAB6002A64C6 /* GlobalDefinitions.swift in Sources */,
+				63D4510F2DA9FAB6002A64C6 /* DirectFileUtil.swift in Sources */,
+				63D451102DA9FAB6002A64C6 /* BibleSearchView.swift in Sources */,
+				63D451112DA9FAB6002A64C6 /* Persistence.swift in Sources */,
+				63D451122DA9FAB6002A64C6 /* BibleDisplayComponents.swift in Sources */,
+				63D451132DA9FAB6002A64C6 /* BibleLoader.swift in Sources */,
+				63D451142DA9FAB6002A64C6 /* BibleDrawingCoordinator.swift in Sources */,
+				63D451152DA9FAB6002A64C6 /* BibleTextConfigurationView.swift in Sources */,
+				63D451162DA9FAB6002A64C6 /* ChapterNotesView.swift in Sources */,
+				63D451172DA9FAB6002A64C6 /* BibleChapterView.swift in Sources */,
+				63D451182DA9FAB6002A64C6 /* BibleCanvasViewController_Notes.swift in Sources */,
+				63D451192DA9FAB6002A64C6 /* BibleCanvasViewController_Main.swift in Sources */,
+				63D4511A2DA9FAB6002A64C6 /* TextConfiguration.swift in Sources */,
+				63D4511B2DA9FAB6002A64C6 /* BibleBookSelectionViews.swift in Sources */,
+				63D4511C2DA9FAB6002A64C6 /* WelcomeView.swift in Sources */,
+				63D4511D2DA9FAB6002A64C6 /* LibraryView.swift in Sources */,
+				63D4511E2DA9FAB6002A64C6 /* CoreDrawing.swift in Sources */,
+				63D4511F2DA9FAB6002A64C6 /* BibleBookmarkViews.swift in Sources */,
+				63D451202DA9FAB6002A64C6 /* BibleBackupManager.swift in Sources */,
+				63D451212DA9FAB6002A64C6 /* EditNoteView.swift in Sources */,
+				63D451222DA9FAB6002A64C6 /* BookmarkManager.swift in Sources */,
+				63D451232DA9FAB6002A64C6 /* BibleNoteManager.swift in Sources */,
+				63D451242DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodeld in Sources */,
+				63D451252DA9FAB6002A64C6 /* ZefaniaXMLParserDelegate.swift in Sources */,
+				63D451262DA9FAB6002A64C6 /* BibleManagementViews.swift in Sources */,
+				63D451272DA9FAB6002A64C6 /* BibleUtilities.swift in Sources */,
+				63D451282DA9FAB6002A64C6 /* DebugUtility.swift in Sources */,
+				63D451292DA9FAB6002A64C6 /* BibleReaderView.swift in Sources */,
+				63D4512A2DA9FAB6002A64C6 /* InteractableTileView.swift.swift in Sources */,
+				63D4512B2DA9FAB6002A64C6 /* ColorExtensions.swift in Sources */,
+				63D4512C2DA9FAB6002A64C6 /* RedLetterVerses.swift in Sources */,
+				634C27832DAE03F70005B2F6 /* SafariServices.swift in Sources */,
+				63D4512D2DA9FAB6002A64C6 /* ContentView.swift in Sources */,
+				63392C7B2E99E5D0003C196B /* PaymentHandler.swift in Sources */,
+				63D4512E2DA9FAB6002A64C6 /* BibleUIComponents.swift in Sources */,
+				63D4512F2DA9FAB6002A64C6 /* LoadingView.swift in Sources */,
+				63D451302DA9FAB6002A64C6 /* Bible_TilesApp.swift in Sources */,
+				63D451312DA9FAB6002A64C6 /* Canvas_BibleApp.swift in Sources */,
+				63D451322DA9FAB6002A64C6 /* AppMeasurements.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		63C1B4F92DA85D9A00E20AF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Bible-Tiles/Bible_Tiles.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Bible-Tiles/Preview Content\"";
+				DEVELOPMENT_TEAM = 98V3FJEFGR;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Bible-Tiles/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bible Tiles";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.bibletiles.Bible-Tiles-Appv";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		63C1B4FA2DA85D9A00E20AF5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Bible-Tiles/Bible_Tiles.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Bible-Tiles/Preview Content\"";
+				DEVELOPMENT_TEAM = 98V3FJEFGR;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Bible-Tiles/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bible Tiles";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.bibletiles.Bible-Tiles-Appv";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		63C1B4FB2DA85D9A00E20AF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		63C1B4FC2DA85D9A00E20AF5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		63C1B4DF2DA85D9900E20AF5 /* Build configuration list for PBXProject "Bible-Tiles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63C1B4FB2DA85D9A00E20AF5 /* Debug */,
+				63C1B4FC2DA85D9A00E20AF5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		63C1B4F82DA85D9A00E20AF5 /* Build configuration list for PBXNativeTarget "Bible-Tiles" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63C1B4F92DA85D9A00E20AF5 /* Debug */,
+				63C1B4FA2DA85D9A00E20AF5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		63D451052DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				63D4510B2DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodel */,
+			);
+			currentVersion = 63D4510B2DA9FAB6002A64C6 /* Bible_Tiles.xcdatamodel */;
+			path = Bible_Tiles.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 63C1B4DC2DA85D9900E20AF5 /* Project object */;
+}

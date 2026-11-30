@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23788.4" systemVersion="25A362" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="YES" userDefinedModelVersionIdentifier="">
+    <entity name="BibleSettings" representedClassName="BibleSettings" syncable="YES" codeGenerationType="class">
+        <attribute name="bibleName" attributeType="String" defaultValueString=""/>
+        <attribute name="canvasMovementRaw" attributeType="String" defaultValueString="&quot;left&quot;"/>
+        <attribute name="coverIndex" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="drawWithFinger" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="fontFamilyRaw" attributeType="String" defaultValueString="&quot;Georgia&quot;"/>
+        <attribute name="fontSizeRaw" attributeType="Integer 64" defaultValueString="6" usesScalarValueType="YES"/>
+        <attribute name="guideLinesRaw" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="lastViewedBook" optional="YES" attributeType="String"/>
+        <attribute name="lastViewedChapter" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="organizedBooks" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="redLetterText" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="showVerseNumbers" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="translationCode" attributeType="String" defaultValueString="&quot;&quot;"/>
+    </entity>
+    <entity name="BookmarkData" representedClassName="BookmarkData" syncable="YES" codeGenerationType="class">
+        <attribute name="bibleName" attributeType="String" defaultValueString=""/>
+        <attribute name="book" attributeType="String" defaultValueString=""/>
+        <attribute name="chapter" attributeType="Integer 64" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="dateAdded" attributeType="Date" defaultDateTimeInterval="766011720" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="DrawingData" representedClassName="DrawingData" syncable="YES" codeGenerationType="class">
+        <attribute name="bibleName" attributeType="String" defaultValueString=""/>
+        <attribute name="book" attributeType="String" defaultValueString=""/>
+        <attribute name="chapter" attributeType="Integer 64" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="drawing" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="timestamp" attributeType="Date" defaultDateTimeInterval="766011840" usesScalarValueType="NO"/>
+        <attribute name="uniqueIdentifier" attributeType="String" defaultValueString=""/>
+    </entity>
+    <entity name="SyncMarker" representedClassName="SyncMarker" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="lastSyncDate" attributeType="Date" defaultDateTimeInterval="766023300" usesScalarValueType="NO"/>
+        <attribute name="syncStatus" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="TextNote" representedClassName="TextNote" syncable="YES" codeGenerationType="class">
+        <attribute name="bibleName" attributeType="String" defaultValueString=""/>
+        <attribute name="book" attributeType="String" defaultValueString=""/>
+        <attribute name="chapter" attributeType="Integer 64" defaultValueString="1" usesScalarValueType="YES"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="positionX" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="positionY" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="text" attributeType="String" defaultValueString=""/>
+        <attribute name="timestamp" attributeType="Date" defaultDateTimeInterval="766011840" usesScalarValueType="NO"/>
+    </entity>
+</model>
