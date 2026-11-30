@@ -173,3 +173,11 @@ This README is a living document. When making changes to the codebase:
 6.  **Maintain Clarity:** Write clearly and concisely, keeping the target audience (developers needing to quickly understand the system) in mind.
 
 ---
+
+---
+
+## License
+
+Bible Tiles source code is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+
+This license covers the code only. The public-domain Bible texts in `Bible-Tiles/Bibles/` carry no copyright. The OpenDyslexic font is distributed under the SIL Open Font License. Licensed translations are not part of this repository and are not covered by this license.
