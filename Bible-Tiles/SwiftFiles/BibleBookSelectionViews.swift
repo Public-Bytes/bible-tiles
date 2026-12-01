@@ -565,7 +565,9 @@ struct BookTabsSidePanel: View {
            // Chevron button removed
         }
         .frame(width: 150)
-        .frame(minHeight: screenHeight - 100, maxHeight: .infinity)
+        // Size the panel to the visible area below its top edge so the last row
+        // (Revelation) is never pushed below the bottom of the screen.
+        .frame(height: panelHeight)
         .background(.thinMaterial)
         .clipShape(
             UnevenRoundedRectangle(
@@ -623,10 +625,19 @@ struct BookTabsSidePanel: View {
         .ignoresSafeArea(.all, edges: textConfig.canvasMovement == .right ? .leading : .trailing)
     }
     
-    private func calculateYPosition() -> CGFloat {
-        let baseY = screenHeight / 2
+    /// Top edge of the panel. Same place as before (50 pt, plus 120 pt when the top menu is
+    /// showing); only the bottom edge changes.
+    private var panelTopY: CGFloat {
+        50 + (isTopMenuVisible ? 120 : 0)
+    }
 
-        return baseY + (isTopMenuVisible ? 120 : 0)
+    /// Height that keeps the whole panel on screen, with a small gap at the bottom.
+    private var panelHeight: CGFloat {
+        max(0, screenHeight - panelTopY - DS.Space.lg)
+    }
+
+    private func calculateYPosition() -> CGFloat {
+        return panelTopY + panelHeight / 2
     }
 
      private func calculatePosition(isExpanded: Bool, dragOffset: CGFloat, screenWidth: CGFloat, isRTL: Bool) -> CGFloat {

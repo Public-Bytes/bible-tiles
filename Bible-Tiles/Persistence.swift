@@ -20,6 +20,11 @@ class PersistenceController: ObservableObject { // Changed struct to class and a
     @Published var lastSyncError: Error? = nil
     @Published var lastSyncDate: Date? = nil
 
+    /// True when the on-disk store could not be opened at launch and the app is running on a
+    /// temporary in-memory store for this session. The user's store file and iCloud data are
+    /// left untouched and are opened again on the next launch.
+    private(set) var isUsingTemporaryStore = false
+
     @MainActor
     static let preview: PersistenceController = {
         let result = PersistenceController(inMemory: true)
@@ -55,26 +60,52 @@ class PersistenceController: ObservableObject { // Changed struct to class and a
             container.persistentStoreDescriptions.first!.url = URL(fileURLWithPath: "/dev/null")
         }
         
+        var storeLoadError: NSError?
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
                 print("📱 CloudKit Integration ERROR: Failed to load persistent stores: \(error), \(error.userInfo)")
-                // Replace this implementation with code to handle the error appropriately.
-                // fatalError() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-
-                /*
-                 Typical reasons for an error here include:
-                 * The parent directory does not exist, cannot be created, or disallows writing.
-                 * The persistent store is not accessible, due to permissions or data protection when the device is locked.
-                 * The device is out of space.
-                 * The store could not be migrated to the current model version.
-                 Check the error message to determine what the actual problem was.
-                 */
-                fatalError("Unresolved error \(error), \(error.userInfo)")
+                storeLoadError = error
             } else {
                 print("📱 CloudKit Integration: Successfully loaded persistent store: \(storeDescription)")
             }
         })
-        
+
+        // Previously this called fatalError, which crashed the app at launch (white screen).
+        // Never delete or replace the store file here: it holds the user's Bibles and notes.
+        if storeLoadError != nil, !inMemory, let original = container.persistentStoreDescriptions.first {
+            // 1) Open the same on-disk store without CloudKit mirroring for this session, so the
+            //    user's local Bibles and notes are still available. The iCloud container setting is
+            //    unchanged and mirroring resumes on the next launch.
+            storeLoadError = nil
+            if let localOnly = original.copy() as? NSPersistentStoreDescription {
+                localOnly.cloudKitContainerOptions = nil
+                container.persistentStoreDescriptions = [localOnly]
+                container.loadPersistentStores { storeDescription, error in
+                    if let error = error as NSError? {
+                        print("📱 CoreData ERROR: Local-only retry failed: \(error), \(error.userInfo)")
+                        storeLoadError = error
+                    } else {
+                        print("📱 CoreData: Opened local store without iCloud mirroring for this session: \(storeDescription)")
+                    }
+                }
+            }
+
+            // 2) Last resort: a temporary in-memory store so the app opens instead of crashing.
+            if storeLoadError != nil || container.persistentStoreCoordinator.persistentStores.isEmpty {
+                let temporary = NSPersistentStoreDescription()
+                temporary.type = NSInMemoryStoreType
+                container.persistentStoreDescriptions = [temporary]
+                container.loadPersistentStores { _, error in
+                    if let error = error {
+                        print("📱 CoreData ERROR: Temporary in-memory store failed: \(error)")
+                    } else {
+                        print("📱 CoreData: Using a temporary in-memory store for this session")
+                    }
+                }
+                isUsingTemporaryStore = true
+            }
+        }
+
         // Enable automatic merging of changes
         container.viewContext.automaticallyMergesChangesFromParent = true
         container.viewContext.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
@@ -429,12 +460,109 @@ class PersistenceController: ObservableObject { // Changed struct to class and a
     struct BibleData {
         let bibleName: String
         let translationCode: String?
+        var coverIndex: Int? = nil
+    }
+
+    /// Returns the code only if it is a real translation code. The model's default value for
+    /// `translationCode` is the literal two-character string `""`, which must not be treated as a code.
+    static func validTranslationCode(_ code: String?) -> String? {
+        guard let trimmed = code?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !trimmed.isEmpty, trimmed != "\"\"" else { return nil }
+        return trimmed
+    }
+
+    // MARK: - Library Records (Bible list stored in Core Data / iCloud)
+
+    /// Saves (or updates) the BibleSettings record that represents a Bible in the library, so the
+    /// Bible list is kept in Core Data and iCloud and not only in UserDefaults on this device.
+    func recordBibleInLibrary(name bibleName: String, translationCode: String?, coverIndex: Int?) {
+        guard !bibleName.isEmpty, !isUsingTemporaryStore else { return }
+        container.performBackgroundTask { context in
+            context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+            let fetch: NSFetchRequest<BibleSettings> = BibleSettings.fetchRequest()
+            fetch.predicate = NSPredicate(format: "bibleName == %@", bibleName)
+            do {
+                let existing = try context.fetch(fetch)
+                var records = existing
+                if records.isEmpty {
+                    // A new record gets the same default reading settings the reader would save
+                    // on first open, so creating it here doesn't change how the Bible looks.
+                    let defaults = TextConfiguration()
+                    let record = BibleSettings(context: context)
+                    record.guideLinesRaw = Int64(defaults.guideLines.rawValue)
+                    record.showVerseNumbers = defaults.showVerseNumbers
+                    record.organizedBooks = defaults.organizedBooks
+                    record.fontSizeRaw = Int64(defaults.fontSize.rawValue)
+                    record.fontFamilyRaw = defaults.fontFamily.rawValue
+                    record.redLetterText = defaults.redLetterText
+                    record.canvasMovementRaw = defaults.canvasMovement.rawValue
+                    record.drawWithFinger = defaults.drawWithFinger
+                    records = [record]
+                }
+                for record in records {
+                    // Only write values that changed, so launches don't upload unchanged records.
+                    if record.bibleName != bibleName {
+                        record.bibleName = bibleName
+                    }
+                    if let code = PersistenceController.validTranslationCode(translationCode), record.translationCode != code {
+                        record.translationCode = code
+                    }
+                    if let coverIndex = coverIndex, record.coverIndex != Int64(coverIndex) {
+                        record.coverIndex = Int64(coverIndex)
+                    }
+                }
+                if context.hasChanges { try context.save() }
+                print("📱 CoreData: Recorded Bible '\(bibleName)' in library (\(existing.isEmpty ? "new" : "updated") record)")
+            } catch {
+                print("📱 CoreData ERROR: Failed to record Bible '\(bibleName)' in library: \(error)")
+            }
+        }
+    }
+
+    /// Moves the library record(s) of a renamed Bible to its new name, so the old name is not
+    /// restored into the list and the new name is kept in Core Data / iCloud.
+    func renameBibleInLibrary(from oldName: String, to newName: String, translationCode: String?, coverIndex: Int?) {
+        guard !oldName.isEmpty, !newName.isEmpty, !isUsingTemporaryStore else { return }
+        container.performBackgroundTask { context in
+            context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+            // The library list is rebuilt from these records at launch, so every record still
+            // carrying the old name would bring the old name back as a separate Bible.
+            let predicate = NSPredicate(format: "bibleName == %@", oldName)
+            do {
+                let settingsFetch: NSFetchRequest<BibleSettings> = BibleSettings.fetchRequest()
+                settingsFetch.predicate = predicate
+                for record in try context.fetch(settingsFetch) { record.bibleName = newName }
+                let notesFetch: NSFetchRequest<TextNote> = TextNote.fetchRequest()
+                notesFetch.predicate = predicate
+                for record in try context.fetch(notesFetch) { record.bibleName = newName }
+                let bookmarksFetch: NSFetchRequest<BookmarkData> = BookmarkData.fetchRequest()
+                bookmarksFetch.predicate = predicate
+                for record in try context.fetch(bookmarksFetch) { record.bibleName = newName }
+                if context.hasChanges { try context.save() }
+            } catch {
+                print("📱 CoreData ERROR: Failed to rename library record '\(oldName)': \(error)")
+            }
+            self.recordBibleInLibrary(name: newName, translationCode: translationCode, coverIndex: coverIndex)
+        }
+    }
+
+    /// Makes sure every Bible in this device's list has a BibleSettings record holding its
+    /// translation and cover, so the list can be restored after a reinstall, offload or new device.
+    func ensureLibraryRecords(for bibleNames: [String]) {
+        guard !isUsingTemporaryStore else { return }
+        let defaults = UserDefaults.standard
+        for name in bibleNames where !name.isEmpty {
+            let code = PersistenceController.validTranslationCode(defaults.string(forKey: "translation_\(name)"))
+            let cover = defaults.object(forKey: "coverIndex_\(name)") as? Int
+            recordBibleInLibrary(name: name, translationCode: code, coverIndex: cover)
+        }
     }
     
     /// Fetches unique Bible names with their translation codes from Core Data entities
     func fetchUniqueBiblesWithTranslations(completion: @escaping ([BibleData]) -> Void) {
         container.performBackgroundTask { context in
             var bibleDataMap = [String: String?]() // [bibleName: translationCode]
+            var coverIndexMap = [String: Int]()
             
             // Fetch from BibleSettings
             let settingsFetch: NSFetchRequest<BibleSettings> = BibleSettings.fetchRequest()
@@ -443,7 +571,16 @@ class PersistenceController: ObservableObject { // Changed struct to class and a
                 let settings = try context.fetch(settingsFetch)
                 for setting in settings {
                     if let bibleName = setting.bibleName, !bibleName.isEmpty {
-                        bibleDataMap[bibleName] = setting.translationCode
+                        // Keep a valid code if another record for the same Bible already gave one.
+                        let code = PersistenceController.validTranslationCode(setting.translationCode)
+                        if code != nil || bibleDataMap[bibleName] == nil {
+                            // updateValue keeps the Bible in the map even when it has no valid code
+                            // (assigning nil through the subscript would remove the entry).
+                            bibleDataMap.updateValue(code, forKey: bibleName)
+                        }
+                        if coverIndexMap[bibleName] == nil || setting.coverIndex != 0 {
+                            coverIndexMap[bibleName] = Int(setting.coverIndex)
+                        }
                     }
                 }
                 print("📱 CoreData: Found \(settings.count) unique Bibles in BibleSettings")
@@ -493,7 +630,7 @@ class PersistenceController: ObservableObject { // Changed struct to class and a
             }
             
             // Convert the map to an array of BibleData
-            let bibleDataArray = bibleDataMap.map { BibleData(bibleName: $0.key, translationCode: $0.value ?? "") }
+            let bibleDataArray = bibleDataMap.map { BibleData(bibleName: $0.key, translationCode: $0.value ?? "", coverIndex: coverIndexMap[$0.key]) }
             let sortedBibleData = bibleDataArray.sorted { $0.bibleName < $1.bibleName }
             
             print("📱 CoreData: Retrieved \(sortedBibleData.count) unique Bible names with translation codes")

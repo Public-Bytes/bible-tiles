@@ -79,6 +79,10 @@ struct Canvas_BibleApp: App {
     private func setupApp() {
         validateSelectedBible()
         setupCloudKitSyncObserver()
+        // Keep the Bible list in Core Data / iCloud too (it used to live only in UserDefaults),
+        // then rebuild the list from Core Data right away instead of waiting for a sync event.
+        persistenceController.ensureLibraryRecords(for: bibles)
+        refreshBiblesFromCoreData()
     }
 
     private func validateSelectedBible() {
@@ -146,6 +150,13 @@ struct Canvas_BibleApp: App {
             }
             
             print("🔄 App State: Found \(bibleData.count) Bibles in Core Data after sync")
+
+            // Existing Bibles were found (e.g. after a reinstall, offload or on a new device):
+            // show the library with them instead of the "create your first Bible" welcome screen.
+            if !self.hasLaunchedBefore {
+                self.hasLaunchedBefore = true
+                print("🔄 App State: Restored existing Bibles; showing library")
+            }
             
             var mergedBibles = Set<String>(self.bibles)
             let syncedBibleNames = bibleData.map { $0.bibleName }
@@ -161,10 +172,16 @@ struct Canvas_BibleApp: App {
                 UserDefaults.standard.set(sortedBibles, forKey: "bibles")
                 
                 for bible in bibleData {
-                    if let translationCode = bible.translationCode, !translationCode.isEmpty {
-                        let translationKey = "translation_\(bible.bibleName)"
+                    let translationKey = "translation_\(bible.bibleName)"
+                    // Fill in only missing codes; never replace the translation this device already uses.
+                    if UserDefaults.standard.string(forKey: translationKey) == nil,
+                       let translationCode = PersistenceController.validTranslationCode(bible.translationCode) {
                         UserDefaults.standard.set(translationCode, forKey: translationKey)
                         print("🔄 App State: Saved translation code '\(translationCode)' for Bible '\(bible.bibleName)'")
+                    }
+                    let coverKey = "coverIndex_\(bible.bibleName)"
+                    if UserDefaults.standard.object(forKey: coverKey) == nil, let coverIndex = bible.coverIndex {
+                        UserDefaults.standard.set(coverIndex, forKey: coverKey)
                     }
                 }
                 
