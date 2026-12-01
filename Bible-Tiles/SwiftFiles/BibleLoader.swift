@@ -22,6 +22,15 @@ struct BibleLoader {
         }
     }()
 
+    /// Cache file name tied to the app build, so an app update that ships corrected Bible text
+    /// (e.g. NIV with Psalms and Song of Solomon restored) is parsed again instead of the old cached copy being used.
+    private static func verseCacheFileName(for translationCode: String) -> String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "0"
+        let build = info?["CFBundleVersion"] as? String ?? "0"
+        return "\(translationCode)-v\(version)-\(build).cache"
+    }
+
     static func discoverAvailableTranslationsInternal() -> [TranslationInfo] {
         BibleLoader.logger.info("Starting discoverAvailableTranslationsInternal (Filename Parsing)...")
         var availableTranslations: [TranslationInfo] = []
@@ -66,7 +75,7 @@ struct BibleLoader {
         BibleLoader.logger.info("NSCache MISS for translation code: \(translationCode). Checking file cache...")
 
         if let fileCacheDir = verseFileCacheDirectory {
-            let cacheFileURL = fileCacheDir.appendingPathComponent("\(translationCode).cache")
+            let cacheFileURL = fileCacheDir.appendingPathComponent(verseCacheFileName(for: translationCode))
             if FileManager.default.fileExists(atPath: cacheFileURL.path) {
                 BibleLoader.logger.info("File Cache HIT found at: \(cacheFileURL.path)")
                 do {
@@ -142,7 +151,7 @@ struct BibleLoader {
                 BibleLoader.logger.info("Stored \(verses.count) verses in NSCache for key: \(translationCode)")
 
                 if let fileCacheDir = verseFileCacheDirectory {
-                    let cacheFileURL = fileCacheDir.appendingPathComponent("\(translationCode).cache")
+                    let cacheFileURL = fileCacheDir.appendingPathComponent(verseCacheFileName(for: translationCode))
                     do {
                         let encoder = JSONEncoder()
                         let dataToSave = try encoder.encode(verses)

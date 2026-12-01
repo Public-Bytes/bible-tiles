@@ -506,6 +506,12 @@ struct RenameBibleSheet: View {
                     if let index = bibles.firstIndex(of: selectedBible) {
                         bibles[index] = newName
                         noteManager.renameBible(from: selectedBible, to: newName)
+                        PersistenceController.shared.renameBibleInLibrary(
+                            from: selectedBible,
+                            to: newName,
+                            translationCode: UserDefaults.standard.string(forKey: "translation_\(selectedBible)"),
+                            coverIndex: UserDefaults.standard.object(forKey: "coverIndex_\(selectedBible)") as? Int
+                        )
                         selectedBible = newName
                         UserDefaults.standard.set(bibles, forKey: "bibles")
                         dismiss()
@@ -787,6 +793,9 @@ struct AllBiblesListView: View {
 
         UserDefaults.standard.synchronize()
         print("Set hasLaunchedBefore to true and synchronized.")
+
+        // Also save the new Bible in Core Data / iCloud so it survives a reinstall or offload.
+        PersistenceController.shared.recordBibleInLibrary(name: bibleName, translationCode: translation.code, coverIndex: selectedCoverIndex)
 
         newlyCreatedTextConfig = TextConfiguration()
         print("Reset newlyCreatedTextConfig to defaults.")
